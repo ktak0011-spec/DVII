@@ -1,0 +1,40 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Heatmap crossing growth category with access category.",
+  "width": "container",
+  "height": 280,
+  "background": "transparent",
+  "data": {"url": "data/access_heatmap.csv"},
+  "mark": {"type": "rect", "cornerRadius": 2},
+  "encoding": {
+    "x": {
+      "field": "access_category",
+      "type": "ordinal",
+      "title": "Access category",
+      "sort": ["Very low", "Low", "Moderate", "High"]
+    },
+    "y": {
+      "field": "growth_category",
+      "type": "ordinal",
+      "title": "Growth category",
+      "sort": ["Rapid growth", "Growing", "Stable", "Decline"]
+    },
+    "color": {
+      "field": "population",
+      "type": "quantitative",
+      "title": "Population in cell",
+      "scale": {"scheme": "orangered"}
+    },
+    "tooltip": [
+      {"field": "growth_category", "title": "Growth"},
+      {"field": "access_category", "title": "Access"},
+      {"field": "areas", "title": "SA2 areas", "format": ",.0f"},
+      {"field": "population", "title": "Population", "format": ",.0f"}
+    ]
+  },
+  "config": {
+    "view": {"stroke": null},
+    "axis": {"labelColor": "#4b5658", "titleColor": "#293233"},
+    "legend": {"labelColor": "#293233", "titleColor": "#293233"}
+  }
+}

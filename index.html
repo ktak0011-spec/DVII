@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Is Melbourne's Public Transport Keeping Up With Its People?</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="kicker">FIT2179 Data Visualisation 2</p>
+        <h1>Is Melbourne's Public Transport Keeping Up With Its People?</h1>
+        <p class="intro">
+          Melbourne is growing, but public transport access is not growing evenly with it. This story follows the gap from the map, through the fastest-growing suburbs, and into the transport modes that shape everyday access.
+        </p>
+        <section class="stat-strip" aria-label="Dataset summary">
+          <div class="stat">
+            <strong>361</strong>
+            <span>Greater Melbourne SA2 areas</span>
+          </div>
+          <div class="stat">
+            <strong>21,036</strong>
+            <span>GTFS stops assigned to SA2 areas</span>
+          </div>
+          <div class="stat">
+            <strong>2025</strong>
+            <span>ABS population reference year</span>
+          </div>
+        </section>
+      </header>
+
+      <section class="story-section">
+        <div class="section-text">
+          <p class="section-number">01</p>
+          <h2>Access looks uneven before we even count growth.</h2>
+          <p>
+            The map keeps most of Melbourne in grey so the highlighted areas carry the message: the access problem is not spread evenly, and several weaker-access areas sit around the city's expanding edge.
+          </p>
+        </div>
+        <figure class="figure wide">
+          <figcaption>Red and gold outlines mark SA2s where public transport stop access is weakest, especially where population growth is already adding pressure.</figcaption>
+          <img class="map-asset" src="assets/melbourne_access_map.svg" alt="Stylised map of Greater Melbourne SA2 areas showing low public transport access areas highlighted in red and gold." />
+          <p class="insight"><strong>Insight:</strong> Melbourne's transport access gap is spatial. The highlighted SA2s show where population growth is adding pressure to suburbs that already have relatively few public transport stops per resident.</p>
+        </figure>
+      </section>
+
+      <section class="story-section">
+        <div class="section-text">
+          <p class="section-number">02</p>
+          <h2>The mismatch is clearest when density and access are compared directly.</h2>
+          <p>
+            Dense places are not automatically well served. The shaded zone marks SA2s where residents share comparatively few public transport stops, turning growth into a daily access problem.
+          </p>
+        </div>
+        <figure class="figure wide">
+          <figcaption>The circled points are the clearest warning signs: fast-growing places with low stop access are where the network may feel stretched first.</figcaption>
+          <div id="chart-scatter" class="vis"></div>
+        </figure>
+      </section>
+
+      <section class="story-section two-column">
+        <div class="section-text">
+          <p class="section-number">03</p>
+          <h2>Several low-access areas are also growth areas.</h2>
+          <p>
+            The lowest-access ranking highlights SA2 areas where stops per resident are especially thin. Fraser Rise - Plumpton, Tarneit and Cobblebank - Strathtulloh stand out because their populations are still rising quickly.
+          </p>
+        </div>
+        <figure class="figure">
+          <figcaption>These areas have the fewest stops per resident, so even modest population growth can make everyday trips more car-dependent.</figcaption>
+          <div id="chart-low-access" class="vis compact"></div>
+        </figure>
+      </section>
+
+      <section class="story-section two-column reverse">
+        <figure class="figure">
+          <figcaption>The fastest-growing suburbs are not all equally exposed: red and gold bars show where rapid population growth meets weaker public transport access.</figcaption>
+          <div id="chart-growth" class="vis compact"></div>
+        </figure>
+        <div class="section-text">
+          <p class="section-number">04</p>
+          <h2>Growth is pushing hardest on the city edge.</h2>
+          <p>
+            Fast growth does not automatically mean poor access, but the red bars show where the two problems meet. These are the places where new residents may be arriving faster than convenient public transport choices.
+          </p>
+        </div>
+      </section>
+
+      <section class="story-section">
+        <div class="section-text">
+          <p class="section-number">05</p>
+          <h2>The outer story is mostly a bus story.</h2>
+          <p>
+            Trams concentrate in inner Melbourne, while buses and coaches do most of the coverage work outside the centre. That matters because a stop count is not the same as turn-up-and-go service frequency.
+          </p>
+        </div>
+        <div class="chart-grid">
+          <figure class="figure">
+            <figcaption>The mode mix changes sharply across Melbourne: trams remain an inner-city feature, while buses and coaches dominate the middle and outer areas.</figcaption>
+            <div id="chart-mode-stack" class="vis short"></div>
+          </figure>
+          <figure class="figure">
+            <figcaption>Large-population SA2s can have very different transport mixes, which means a similar stop count can represent very different travel choices.</figcaption>
+            <div id="chart-mode-dot" class="vis compact"></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="story-section">
+        <div class="section-text">
+          <p class="section-number">06</p>
+          <h2>The risk is not just low access. It is low access plus growth.</h2>
+          <p>
+            The heatmap groups SA2s by population growth and access. The darkest cells show how many residents sit inside each growth-access combination.
+          </p>
+        </div>
+        <figure class="figure wide">
+          <figcaption>The darkest cells show where the largest resident populations sit; the most concerning cells combine rapid growth with very low or low access.</figcaption>
+          <div id="chart-heatmap" class="vis short"></div>
+        </figure>
+      </section>
+
+      <section class="story-section two-column">
+        <div class="section-text">
+          <p class="section-number">07</p>
+          <h2>The growth corridors are not a future issue. They are already moving.</h2>
+          <p>
+            Population trajectories from 2021 to 2025 show rapid recent increases in selected outer SA2s. This gives the story a time dimension: the transport access problem becomes sharper as these places fill in.
+          </p>
+        </div>
+        <figure class="figure">
+          <figcaption>Selected growth-corridor SA2s have added residents quickly since 2021, making transport access a current pressure rather than a distant planning issue.</figcaption>
+          <div id="chart-lines" class="vis compact"></div>
+        </figure>
+      </section>
+
+      <section class="story-section">
+        <div class="section-text">
+          <p class="section-number">08</p>
+          <h2>Aggregates can hide the suburb-level pain.</h2>
+          <p>
+            At a broad area-band level, median stops per resident look surprisingly similar. That is why the previous maps and rankings matter: access gaps are local, not just inner-versus-outer averages.
+          </p>
+        </div>
+        <div class="chart-grid">
+          <figure class="figure">
+            <figcaption>At the broad area-band level the averages look calm, which is why the suburb-level charts are needed to reveal the unevenness.</figcaption>
+            <div id="chart-area-dot" class="vis short"></div>
+          </figure>
+          <figure class="figure">
+            <figcaption>Most low-access SA2s are not the densest places, but the dense low-access cases matter because many residents are affected in a small area.</figcaption>
+            <div id="chart-density" class="vis short"></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="closing">
+        <h2>So, is public transport keeping up?</h2>
+        <p>
+          In inner Melbourne, density and transport choice generally arrive together. In the growth corridors, the picture is more fragile: many residents depend on a bus-heavy network, and some rapidly growing SA2 areas sit near the bottom of the stop-access ranking. The next version of this project should add service frequency so that the story moves from “how many stops exist?” to “how useful are those stops during the day?”
+        </p>
+      </section>
+
+      <section class="sources">
+        <h2>Data Sources</h2>
+        <ul>
+          <li>Australian Bureau of Statistics, SA2 Regional Population 2024-25 FeatureServer, queried for Greater Melbourne.</li>
+          <li>PTV / Transport Victoria GTFS Schedule, downloaded from <a href="https://data.ptv.vic.gov.au/downloads/gtfs.zip">https://data.ptv.vic.gov.au/downloads/gtfs.zip</a>. GTFS file last modified 14 May 2026.</li>
+        </ul>
+      </section>
+    </main>
+    <script src="js/main.js"></script>
+  </body>
+</html>

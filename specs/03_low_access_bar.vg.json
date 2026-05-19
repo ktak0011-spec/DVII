@@ -1,0 +1,45 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Horizontal bar chart ranking the lowest-access Greater Melbourne SA2 areas.",
+  "width": "container",
+  "height": 380,
+  "background": "transparent",
+  "data": {"url": "data/access_rankings.csv"},
+  "transform": [{"filter": "datum.rank_type == 'Lowest access'"}],
+  "mark": {"type": "bar", "cornerRadiusEnd": 3},
+  "encoding": {
+    "y": {
+      "field": "sa2_name",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null,
+      "axis": {"labelLimit": 180}
+    },
+    "x": {
+      "field": "stops_per_10000_people",
+      "type": "quantitative",
+      "title": "Stops per 10,000 residents"
+    },
+    "color": {
+      "field": "growth_category",
+      "type": "nominal",
+      "title": "Growth",
+      "scale": {
+        "domain": ["Decline", "Stable", "Growing", "Rapid growth"],
+        "range": ["#8a8f91", "#8fb8aa", "#e2a43a", "#d65f5f"]
+      }
+    },
+    "tooltip": [
+      {"field": "sa2_name", "title": "SA2"},
+      {"field": "population_2025", "title": "Population", "format": ",.0f"},
+      {"field": "population_growth_pct_2024_25", "title": "Growth", "format": ".1f"},
+      {"field": "total_stops", "title": "Stops", "format": ",.0f"},
+      {"field": "stops_per_10000_people", "title": "Stops per 10,000", "format": ".2f"}
+    ]
+  },
+  "config": {
+    "view": {"stroke": null},
+    "axis": {"gridColor": "#dfe5e3", "labelColor": "#4b5658", "titleColor": "#293233"},
+    "legend": {"labelColor": "#293233", "titleColor": "#293233"}
+  }
+}

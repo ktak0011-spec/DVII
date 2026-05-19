@@ -1,0 +1,86 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Small-multiple donut charts showing public transport mode mix by area type.",
+  "width": 150,
+  "height": 150,
+  "background": "transparent",
+  "data": {"url": "data/mode_summary.csv"},
+  "facet": {
+    "field": "area_band",
+    "type": "nominal",
+    "title": null,
+    "columns": 3,
+    "sort": ["Inner Melbourne", "Middle ring", "Outer / growth corridor"],
+    "header": {
+      "labelColor": "#293233",
+      "labelFontWeight": 700,
+      "labelFontSize": 12,
+      "labelPadding": 8
+    }
+  },
+  "spec": {
+    "layer": [
+      {
+        "mark": {
+          "type": "arc",
+          "innerRadius": 42,
+          "outerRadius": 70,
+          "stroke": "#ffffff",
+          "strokeWidth": 1
+        },
+        "encoding": {
+          "theta": {
+            "field": "stops",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "mode",
+            "type": "nominal",
+            "title": "Mode",
+            "scale": {
+              "domain": ["Train", "Tram", "Bus/coach"],
+              "range": ["#2c6fbb", "#7b5aa6", "#e2a43a"]
+            },
+            "legend": {"orient": "bottom"}
+          },
+          "tooltip": [
+            {"field": "area_band", "title": "Area type"},
+            {"field": "mode", "title": "Mode"},
+            {"field": "stops", "title": "Stops", "format": ",.0f"},
+            {"field": "stops_per_10000_people", "title": "Stops per 10,000", "format": ".2f"}
+          ]
+        }
+      },
+      {
+        "transform": [
+          {
+            "aggregate": [{"op": "sum", "field": "stops", "as": "total_stops"}],
+            "groupby": ["area_band"]
+          }
+        ],
+        "mark": {
+          "type": "text",
+          "fontSize": 11,
+          "fontWeight": 800,
+          "color": "#293233"
+        },
+        "encoding": {
+          "text": {
+            "field": "total_stops",
+            "type": "quantitative",
+            "format": ",.0f"
+          }
+        }
+      }
+    ]
+  },
+  "resolve": {
+    "scale": {
+      "color": "shared"
+    }
+  },
+  "config": {
+    "view": {"stroke": null},
+    "legend": {"labelColor": "#293233", "titleColor": "#293233"}
+  }
+}
